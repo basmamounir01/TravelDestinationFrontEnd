@@ -2,6 +2,7 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { DestinationService } from '../../../service/destination/destination-service';
 
 @Component({
@@ -18,6 +19,7 @@ export class BulkUpload {
   allFetchedDestinations: any[] = []; 
   destinations: any[] = [];           
   isLoading = false;
+  isImporting = false;
 
   currentPage = 1;
   pageSize = 10; 
@@ -89,10 +91,27 @@ export class BulkUpload {
   }
 
   onImport() {
-    const toImport = this.allFetchedDestinations.filter(d => d.selected);
-    this.destinationService.importDestinations(toImport).subscribe({
-      next: () => alert('Import Successful!'),
-      error: (err) => console.error(err)
+    const selectedDestinations = this.allFetchedDestinations.filter(d => d.selected);
+    if (selectedDestinations.length === 0) return;
+
+    this.isImporting = true;
+    
+    const importRequests = selectedDestinations.map(dest => 
+      this.destinationService.importDestinationByCountry(dest.name)
+    );
+
+    forkJoin(importRequests).subscribe({
+      next: (results) => {
+        alert('Import Successful!');
+        this.deselectAll();
+        this.isImporting = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error(err);
+        this.isImporting = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 }

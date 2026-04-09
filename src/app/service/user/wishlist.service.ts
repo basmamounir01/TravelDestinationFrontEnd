@@ -1,48 +1,70 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class WishlistService {
+  private http = inject(HttpClient);
+  private router = inject(Router);
+
   private wishlistItems = signal<any[]>([]);
   
   wishlistCount = computed(() => this.wishlistItems().length);
   items = computed(() => this.wishlistItems());
 
-  constructor(private router: Router) {}
+  loadFavorites() {
+    this.http.get<any[]>('/favorites').subscribe({
+      next: (data) => {
+        this.wishlistItems.set(data || []);
+      },
+      error: (err) => console.error('Error loading favorites:', err)
+    });
+  }
 
   toggleWishlist(item: any) {
     const current = this.wishlistItems();
-    const index = current.findIndex(i => i.name === item.name);
+    const exists = this.isInWishlist(item);
+    const itemId = item.id || item._id; 
 
-    if (index === -1) {
-      this.wishlistItems.set([...current, item]);
+    if (exists) {
+      this.wishlistItems.set(current.filter(i => {
+        if (i.id && itemId) return i.id !== itemId;
+        return i.country !== item.country;
+      }));
+      
+      if (itemId) {
+        this.http.delete(`/favorites/${itemId}`).subscribe({
+          error: (err) => {
+            console.error('API Error: Reverting UI', err);
+            this.wishlistItems.set(current); 
+          }
+        });
+      }
     } else {
-      this.wishlistItems.set(current.filter(i => i.name !== item.name));
+      this.wishlistItems.set([...current, item]);
+
+      if (itemId) {
+        this.http.post(`/favorites/${itemId}`, {}).subscribe({
+          error: (err) => {
+            console.error('API Error: Reverting UI', err);
+            this.wishlistItems.set(current); 
+          }
+        });
+      }
     }
   }
 
-  isInWishlist(name: string) {
-    return this.wishlistItems().some(i => i.name === name);
+  isInWishlist(item: any): boolean {
+    if (!item) return false;
+    return this.wishlistItems().some(i => {
+      if (i.id && item.id) return i.id === item.id;
+      return i.country === item.country;
+    });
   }
 
   navigateToWishlist() {
     this.router.navigate(['/user/wishlist']);
-  }
-
-  private likedItems = new Set<string>();
-
-  addToWishlist(itemName: string) {
-    if (!this.likedItems.has(itemName)) {
-      this.likedItems.add(itemName);
-     //  this.wishlistCount.update(count => count + 1);
-      return true;
-    }
-    return false;
-  }
-
-  isItemLiked(itemName: string): boolean {
-    return this.likedItems.has(itemName);
   }
 }

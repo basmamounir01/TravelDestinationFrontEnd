@@ -7,49 +7,43 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-explore-component',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './explore-component.html',
   styleUrl: './explore-component.css',
 })
 export class ExploreComponent implements OnInit {
   wishlistService = inject(WishlistService);
   private destinationService = inject(DestinationService);
+  private cdr = inject(ChangeDetectorRef);
 
   destinations: any[] = [];
   filteredDestinations: any[] = []; 
   searchQuery: string = '';
+
   ngOnInit(): void {
     this.loadDestinations();
+    this.wishlistService.loadFavorites();
   }
 
-  private cdr = inject(ChangeDetectorRef);
-
- 
-   onSearchChange() {
-     const query = this.searchQuery.toLowerCase();
-     this.filteredDestinations = this.destinations.filter(dest => 
-       dest.country.toLowerCase().includes(query) || 
-       dest.capital.toLowerCase().includes(query)
-     );
-   }
+  onSearchChange() {
+    const query = this.searchQuery.toLowerCase().trim();
+    this.filteredDestinations = this.destinations.filter(dest => 
+      dest.country.toLowerCase().includes(query) || 
+      dest.capital.toLowerCase().includes(query)
+    );
+    this.cdr.detectChanges();
+  }
 
   loadDestinations() {
     this.destinationService.getDestinations().subscribe({
       next: (response: any) => {
         if (response && response.data) {
-          this.destinations = [...response.data]; 
+          this.destinations = response.data;
           this.filteredDestinations = response.data;
-          console.log('Data assigned to variable:', this.destinations);
-          
-          this.cdr.detectChanges(); 
-          console.log('UI update forced!');
+          this.cdr.detectChanges();
         }
       },
-      error: (err) => console.error('UI Error:', err)
+      error: (err) => console.error(err)
     });
-  }
-
-  handleLike(name: string) {
-    this.wishlistService.addToWishlist(name);
   }
 }

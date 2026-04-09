@@ -1,0 +1,116 @@
+.admin-container {
+  padding: 2.5rem;
+  background-color: #fcfcfc;
+  min-height: 100vh;
+}
+
+.header-section {
+  margin-bottom: 2.5rem;
+}
+
+.header-text h1 {
+  font-size: 1.75rem;
+  color: #111;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.header-text p {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.table-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  background-color: #fafafa;
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-table td {
+  padding: 1.25rem;
+  border-bottom: 1px solid #f9f9f9;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  background: #f0f3ff;
+  color: #5c67f2;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+}
+
+.role-admin { background: #fff1f2; color: #e11d48; }
+.role-user { background: #f0fdf4; color: #16a34a; }
+
+.status-active { background: #eff6ff; color: #2563eb; }
+.status-inactive { background: #f8fafc; color: #64748b; }
+
+.action-row {
+     display: flex;
+     gap: 8px;
+     justify-content: flex-start;
+   }
+   
+   .action-btn {
+     width: 35px;
+     height: 35px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 8px;
+     border: 1px solid #eee;
+     background: white;
+     transition: all 0.3s ease;
+     cursor: pointer;
+   }
+   
+   .action-btn i {
+     font-size: 14px;
+   }
+   
+   .action-btn.edit:hover { background: #f0f7ff; color: #2563eb; border-color: #2563eb; }
+   .action-btn.status:hover { background: #fff7ed; color: #ea580c; border-color: #ea580c; }
+   .action-btn.delete:hover { background: #fef2f2; color: #dc2626; border-color: #dc2626; }

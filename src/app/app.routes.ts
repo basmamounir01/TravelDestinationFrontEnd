@@ -8,6 +8,7 @@ import { BulkUpload } from './pages/admin/bulk-upload/bulk-upload';
 import { ExploreComponent } from './pages/user/explore-component/explore-component';
 import { UserComponent } from './pages/user/user-component/user-component';
 import { WishlistComponent } from './pages/user/wishlist.component/wishlist.component';
+import { UsersManagement } from './pages/admin/users-management/users-management';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -20,7 +21,8 @@ export const routes: Routes = [
       { path: 'add-destination', component: AddDestination },
       { path: 'add-destination/:id', component: AddDestination },
       { path: 'bulk-upload', component: BulkUpload },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' } 
+      { path: 'users', component: UsersManagement },
+      { path: '', redirectTo: 'destinations', pathMatch: 'full' } 
     ]
   },
 {

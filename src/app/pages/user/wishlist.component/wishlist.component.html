@@ -4,29 +4,27 @@
        <p class="subtitle">{{ wishlistService.wishlistCount() }} favourite destination{{ wishlistService.wishlistCount() !== 1 ? 's' : '' }}</p>
      </div>
      <div class="filter-actions">
-       <button class="btn-sec"><i class="fas fa-sliders-h"></i> Filters</button>
+       <button class="btn-sec" routerLink="/user/explore"><i class="fas fa-arrow-left"></i> Back to Explore</button>
      </div>
    </div>
    
    <div class="destinations-grid" *ngIf="wishlistService.wishlistCount() > 0">
      <div class="dest-card" *ngFor="let item of wishlistService.items()">
        <div class="image-wrapper">
-         <img [src]="item.img" [alt]="item.name">
-         <span class="country-badge">{{ item.code }}</span>
+         <img [src]="item.image" [alt]="item.country">
+         <span class="country-badge" *ngIf="item.flag">{{ item.flag }}</span>
          <button class="remove-btn-overlay" (click)="wishlistService.toggleWishlist(item)" title="Remove">
            <i class="fas fa-times"></i>
          </button>
        </div>
    
        <div class="dest-info">
-         <div class="title-row">
-           <h3>{{ item.name }}</h3>
-         </div>
-         <p class="summary">{{ item.desc }}</p>
+         <h3>{{ item.country }}</h3>
+         <p class="summary">{{ item.description }}</p>
          
          <div class="meta-grid">
            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> {{ item.capital }}</div>
-           <div class="meta-item"><i class="fas fa-users"></i> {{ item.pop }}</div>
+           <div class="meta-item"><i class="fas fa-users"></i> {{ item.population }}</div>
            <div class="meta-item"><i class="fas fa-wallet"></i> {{ item.currency }}</div>
          </div>
    
@@ -35,11 +33,8 @@
          </div>
    
          <div class="card-footer">
-           <button class="visit-btn saved">
-             <i class="fas fa-check-circle"></i> Saved
-           </button>
-           <button class="remove-text-btn" (click)="wishlistService.toggleWishlist(item)">
-             Remove from list
+           <button class="visit-btn saved" (click)="wishlistService.toggleWishlist(item)">
+             <i class="fas fa-heart"></i> Remove from Wishlist
            </button>
          </div>
        </div>

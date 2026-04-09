@@ -18,7 +18,7 @@
              <p>Fetch destination data from our database. Preview before importing.</p>
            </div>
          </div>
-         <button class="btn-fetch" (click)="onFetch()" [disabled]="isLoading">
+         <button class="btn-fetch" (click)="onFetch()" [disabled]="isLoading || isImporting">
            <i class="fa-solid fa-rotate" [class.fa-spin]="isLoading"></i> 
            {{ isLoading ? 'Fetching...' : 'Fetch from API' }}
          </button>
@@ -29,9 +29,9 @@
            {{ allFetchedDestinations.length }} total — {{ selectedCount }} selected
          </span>
          <div class="action-links">
-           <button class="link-btn" (click)="selectAll()">Select all</button>
+           <button class="link-btn" (click)="selectAll()" [disabled]="isImporting">Select all</button>
            <span class="dot">·</span>
-           <button class="link-btn" (click)="deselectAll()">Deselect all</button>
+           <button class="link-btn" (click)="deselectAll()" [disabled]="isImporting">Deselect all</button>
          </div>
        </div>
    
@@ -44,7 +44,7 @@
               class="destination-item" 
               [class.selected]="dest.selected">
            <div class="checkbox-wrapper">
-             <input type="checkbox" [(ngModel)]="dest.selected">
+             <input type="checkbox" [(ngModel)]="dest.selected" [disabled]="isImporting">
            </div>
            <div class="country-code">
              <img *ngIf="dest.image" [src]="dest.image" width="20" style="margin-right: 8px;">
@@ -61,18 +61,19 @@
        </div>
    
        <div class="pagination-controls" *ngIf="allFetchedDestinations.length > pageSize">
-         <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+         <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1 || isImporting">
            <i class="fa-solid fa-chevron-left"></i> Previous
          </button>
          <span class="page-number">Page {{ currentPage }} of {{ totalPages }}</span>
-         <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+         <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages || isImporting">
            Next <i class="fa-solid fa-chevron-right"></i>
          </button>
        </div>
    
        <div class="footer-actions" *ngIf="allFetchedDestinations.length > 0">
-         <button class="btn-import" [disabled]="selectedCount === 0" (click)="onImport()">
-           <i class="fa-solid fa-plus"></i> Import {{ selectedCount }} Destinations
+         <button class="btn-import" [disabled]="selectedCount === 0 || isImporting" (click)="onImport()">
+           <i class="fa-solid" [ngClass]="isImporting ? 'fa-spinner fa-spin' : 'fa-plus'"></i> 
+           {{ isImporting ? 'Importing...' : 'Import ' + selectedCount + ' Destinations' }}
          </button>
        </div>
      </div>
