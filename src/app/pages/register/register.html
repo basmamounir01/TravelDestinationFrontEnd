@@ -1,0 +1,96 @@
+<div class="login-wrapper">
+     <div class="login-hero-section">
+         <div class="background-image"></div>
+         <div class="hero-content">
+             <div class="brand">
+                 <span class="icon-brand"></span>
+                 <span>Travel Planner</span>
+             </div>
+             <div class="main-hero-text">
+                 <span class="sub-text">Start your journey with us today</span>
+                 <h1>Create Your<br>Travel Account</h1>
+                 <p>Join thousands of travelers who plan, save, and share their dream destinations with our community.</p>
+             </div>
+             <div class="hero-stats">
+                 <span class="stat-badge">Join 5000+ Travelers</span>
+             </div>
+         </div>
+     </div>
+ 
+     <div class="login-form-section">
+         <div class="login-card">
+             <div class="card-header">
+                 <h1>Get Started</h1>
+                 <p>Create a new account to start planning</p>
+             </div>
+ 
+             <form #registerForm="ngForm" (ngSubmit)="onRegister()" novalidate>
+                 <div style="display: flex; gap: 15px;">
+                     <div class="form-group" style="flex: 1;">
+                         <label for="firstName">First Name</label>
+                         <div class="input-container">
+                             <input type="text" id="firstName" name="firstName" placeholder="your first name"
+                                 [(ngModel)]="registerUser.firstName" required #fName="ngModel">
+                         </div>
+                         <small *ngIf="fName.invalid && (fName.dirty || fName.touched)" style="color: #ff4d4d; font-size: 11px;">
+                             First name is required.
+                         </small>
+                     </div>
+ 
+                     <div class="form-group" style="flex: 1;">
+                         <label for="lastName">Last Name</label>
+                         <div class="input-container">
+                             <input type="text" id="lastName" name="lastName" placeholder="your last name"
+                                 [(ngModel)]="registerUser.lastName" required #lName="ngModel">
+                         </div>
+                         <small *ngIf="lName.invalid && (lName.dirty || lName.touched)" style="color: #ff4d4d; font-size: 11px;">
+                             Last name is required.
+                         </small>
+                     </div>
+                 </div>
+ 
+                 <div class="form-group">
+                     <label for="email">Email address</label>
+                     <div class="input-container">
+                         <input type="email" id="email" name="email" placeholder="you@travel.com"
+                             [(ngModel)]="registerUser.email" required email #emailRef="ngModel">
+                     </div>
+                     <small *ngIf="emailRef.invalid && (emailRef.dirty || emailRef.touched)" style="color: #ff4d4d; font-size: 11px;">
+                         <span *ngIf="emailRef.errors?.['required']">Email is required.</span>
+                         <span *ngIf="emailRef.errors?.['email']">Please enter a valid email.</span>
+                     </small>
+                 </div>
+ 
+                 <div class="form-group">
+                     <label for="phone">Phone Number</label>
+                     <div class="input-container">
+                         <input type="text" id="phone" name="phone" placeholder="01234567891"
+                             [(ngModel)]="registerUser.phone" required minlength="11" maxlength="11" pattern="^[0-9]*$" #phoneRef="ngModel">
+                     </div>
+                     <small *ngIf="phoneRef.invalid && (phoneRef.dirty || phoneRef.touched)" style="color: #ff4d4d; font-size: 11px;">
+                         <span *ngIf="phoneRef.errors?.['required']">Phone number is required.</span>
+                         <span *ngIf="phoneRef.errors?.['minlength'] || phoneRef.errors?.['pattern']">Must be exactly 11 digits (numbers only).</span>
+                     </small>
+                 </div>
+ 
+                 <div class="form-group">
+                     <label for="password">Password</label>
+                     <div class="input-container">
+                         <input type="password" id="password" name="password" placeholder="••••••••"
+                             [(ngModel)]="registerUser.password" required minlength="6" #passRef="ngModel">
+                     </div>
+                     <small *ngIf="passRef.invalid && (passRef.dirty || passRef.touched)" style="color: #ff4d4d; font-size: 11px;">
+                         <span *ngIf="passRef.errors?.['required']">Password is required.</span>
+                         <span *ngIf="passRef.errors?.['minlength']">Password must be at least 6 characters.</span>
+                     </small>
+                 </div>
+ 
+                 <button type="submit" class="btn-sign-in" [disabled]="!registerForm.valid">Create Account</button>
+                 
+                 <p class="switch-page-text">
+                     Already have an account? <a routerLink="/login">Log in here</a>
+                 </p>
+             </form>
+         </div>
+     </div>
+ </div>

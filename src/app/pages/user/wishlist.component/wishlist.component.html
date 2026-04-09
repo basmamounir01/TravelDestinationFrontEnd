@@ -1,0 +1,56 @@
+<div class="explore-header">
+     <div>
+       <h1>My Wishlist</h1>
+       <p class="subtitle">{{ wishlistService.wishlistCount() }} favourite destination{{ wishlistService.wishlistCount() !== 1 ? 's' : '' }}</p>
+     </div>
+     <div class="filter-actions">
+       <button class="btn-sec"><i class="fas fa-sliders-h"></i> Filters</button>
+     </div>
+   </div>
+   
+   <div class="destinations-grid" *ngIf="wishlistService.wishlistCount() > 0">
+     <div class="dest-card" *ngFor="let item of wishlistService.items()">
+       <div class="image-wrapper">
+         <img [src]="item.img" [alt]="item.name">
+         <span class="country-badge">{{ item.code }}</span>
+         <button class="remove-btn-overlay" (click)="wishlistService.toggleWishlist(item)" title="Remove">
+           <i class="fas fa-times"></i>
+         </button>
+       </div>
+   
+       <div class="dest-info">
+         <div class="title-row">
+           <h3>{{ item.name }}</h3>
+         </div>
+         <p class="summary">{{ item.desc }}</p>
+         
+         <div class="meta-grid">
+           <div class="meta-item"><i class="fas fa-map-marker-alt"></i> {{ item.capital }}</div>
+           <div class="meta-item"><i class="fas fa-users"></i> {{ item.pop }}</div>
+           <div class="meta-item"><i class="fas fa-wallet"></i> {{ item.currency }}</div>
+         </div>
+   
+         <div class="tags-container" *ngIf="item.tags">
+           <span *ngFor="let tag of item.tags">{{ tag }}</span>
+         </div>
+   
+         <div class="card-footer">
+           <button class="visit-btn saved">
+             <i class="fas fa-check-circle"></i> Saved
+           </button>
+           <button class="remove-text-btn" (click)="wishlistService.toggleWishlist(item)">
+             Remove from list
+           </button>
+         </div>
+       </div>
+     </div>
+   </div>
+   
+   <div class="empty-state" *ngIf="wishlistService.wishlistCount() === 0">
+     <div class="empty-icon-wrapper">
+       <i class="far fa-heart"></i>
+     </div>
+     <h2>Your wishlist is empty</h2>
+     <p>Start exploring and save your favorite travel destinations here!</p>
+     <button class="btn-primary" routerLink="/user/explore">Explore Destinations</button>
+   </div>

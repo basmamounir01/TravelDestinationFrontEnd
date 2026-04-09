@@ -1,0 +1,220 @@
+.explore-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 30px;
+   }
+   
+   .explore-header h1 {
+     font-size: 24px;
+     margin-bottom: 5px;
+   }
+   
+   .explore-header p {
+     color: #777;
+     font-size: 14px;
+   }
+   
+   .filter-actions {
+     display: flex;
+     gap: 12px;
+   }
+   
+   .btn-sec {
+     background: white;
+     border: 1px solid #ddd;
+     padding: 8px 18px;
+     border-radius: 8px;
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     font-weight: 500;
+   }
+   
+   .destinations-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+     gap: 25px;
+   }
+   
+   .dest-card {
+     background: white;
+     border-radius: 20px;
+     overflow: hidden;
+     border: 1px solid #eee;
+     transition: transform 0.3s;
+   }
+   
+   .dest-card:hover {
+     transform: translateY(-5px);
+   }
+   
+   .image-wrapper {
+     position: relative;
+     height: 180px;
+   }
+   
+   .image-wrapper img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+   }
+   
+   .country-badge {
+     position: absolute;
+     top: 15px;
+     left: 15px;
+     background: rgba(255, 255, 255, 0.9);
+     padding: 4px 10px;
+     border-radius: 8px;
+     font-weight: bold;
+     font-size: 12px;
+   }
+   
+   .fav-btn {
+     position: absolute;
+     top: 15px;
+     right: 15px;
+     background: white;
+     border: none;
+     width: 32px;
+     height: 32px;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+   }
+   
+   .dest-info {
+     padding: 20px;
+   }
+   
+   .dest-info h3 {
+     margin-bottom: 8px;
+     font-size: 20px;
+   }
+   
+   .summary {
+     font-size: 13px;
+     color: #666;
+     line-height: 1.5;
+     margin-bottom: 15px;
+   }
+   
+   .meta-grid {
+     margin-bottom: 15px;
+   }
+   
+   .meta-item {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     font-size: 13px;
+     color: #444;
+     margin-bottom: 6px;
+   }
+   
+   .meta-item i {
+     color: #3498db;
+     width: 15px;
+   }
+   
+   .meta-item small {
+     color: #999;
+     margin-left: 5px;
+   }
+   
+   .tags-container {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 8px;
+     margin-bottom: 20px;
+   }
+   
+   .tags-container span {
+     background: #fff0ea;
+     color: #e67e22;
+     padding: 4px 12px;
+     border-radius: 20px;
+     font-size: 11px;
+     font-weight: 500;
+   }
+   
+   .visit-btn {
+     width: 100%;
+     padding: 12px;
+     background: #3498db;
+     color: white;
+     border: none;
+     border-radius: 12px;
+     font-weight: 600;
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 10px;
+   }
+
+   .wishlist-counter {
+     position: relative;
+     display: flex;
+     align-items: center;
+   }
+   
+   .wishlist-counter .badge {
+     position: absolute;
+     top: -8px;
+     right: -8px;
+     background: #e74c3c;
+     color: white;
+     font-size: 10px;
+     padding: 2px 6px;
+     border-radius: 50%;
+     font-weight: bold;
+   }
+   
+   .fav-btn.active {
+     color: #e74c3c;
+     cursor: not-allowed;
+   }
+   
+   button:disabled {
+     opacity: 0.7;
+     cursor: not-allowed;
+     filter: grayscale(0.5);
+   }
+
+   .search-container {
+     position: relative;
+     width: 100%;
+     max-width: 450px;
+ }
+ 
+ .search-container i {
+     position: absolute;
+     left: 15px;
+     top: 50%;
+     transform: translateY(-50%);
+     color: #a0aec0;
+     font-size: 14px;
+ }
+ 
+ .search-container input {
+     width: 100%;
+     padding: 12px 12px 12px 45px;
+     border-radius: 12px;
+     border: 1px solid #edf2f7;
+     background-color: #ffffff;
+     font-size: 14px;
+     outline: none;
+     transition: all 0.2s;
+     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+ }
+ 
+ .search-container input:focus {
+     border-color: #3182ce;
+     box-shadow: 0 4px 12px rgba(49, 130, 206, 0.1);
+ }
+ 

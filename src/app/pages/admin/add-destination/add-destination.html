@@ -1,0 +1,71 @@
+<div class="admin-container">
+     <div class="header-section">
+       <button class="back-btn" routerLink="/admin/destinations">
+         <i class="fa-solid fa-arrow-left"></i>
+       </button>
+       <div class="header-text">
+         <h1>{{ isEditMode ? 'Edit Destination' : 'Add Destination' }}</h1>
+         <p>{{ isEditMode ? 'Update the details of ' + destination.country : 'Add a new travel destination to the planner' }}</p>
+       </div>
+     </div>
+   
+     <div class="form-card">
+       <form class="destination-form" (ngSubmit)="onSubmit()">
+         <div class="form-grid">
+           <div class="form-group">
+             <label>Country <span>*</span></label>
+             <input type="text" name="country" [(ngModel)]="destination.country" placeholder="e.g. Spain" required>
+           </div>
+   
+           <div class="form-group">
+             <label>Capital <span>*</span></label>
+             <input type="text" name="capital" [(ngModel)]="destination.capital" placeholder="e.g. Madrid">
+           </div>
+   
+           <div class="form-group">
+             <label>Region <span>*</span></label>
+             <select name="region" [(ngModel)]="destination.region">
+               <option value="" disabled selected>Select region</option>
+               <option value="Asia">Asia</option>
+               <option value="Europe">Europe</option>
+               <option value="Africa">Africa</option>
+               <option value="South America">South America</option>
+               <option value="North America">North America</option>
+             </select>
+           </div>
+   
+           <div class="form-group">
+             <label>Population <span>*</span></label>
+             <input type="number" name="population" [(ngModel)]="destination.population" placeholder="e.g. 47000000">
+           </div>
+   
+           <div class="form-group">
+             <label>Currency <span>*</span></label>
+             <input type="text" name="currency" [(ngModel)]="destination.currency" placeholder="e.g. EUR (€)">
+           </div>
+   
+           <div class="form-group">
+             <label>Flag emoji</label>
+             <input type="text" name="flag" [(ngModel)]="destination.flag" placeholder="e.g. 🇪🇸">
+           </div>
+         </div>
+   
+         <div class="form-group full-width">
+           <label>Description</label>
+           <textarea name="description" [(ngModel)]="destination.description" rows="4" placeholder="Brief description..."></textarea>
+         </div>
+   
+         <div class="form-group full-width">
+           <label>Image URL</label>
+           <input type="text" name="image" [(ngModel)]="destination.image" placeholder="https://...">
+         </div>
+   
+         <div class="form-actions">
+           <button type="button" class="btn-clear" (click)="destination = {}">Clear</button>
+           <button type="submit" class="btn-submit">
+             {{ isEditMode ? 'Update Destination' : 'Add Destination' }}
+           </button>
+         </div>
+       </form>
+     </div>
+   </div>

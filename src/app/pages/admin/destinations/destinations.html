@@ -1,0 +1,70 @@
+<div class="admin-container">
+     <div class="top-header">
+       <div class="page-header">
+         <div class="title-group">
+           <h1>Manage Destinations</h1>
+           <span class="count-badge">{{ destinations.length }} destinations total</span>
+         </div>
+         <div class="action-buttons">
+           <button class="btn-fetch" (click)="onFetchFromAPI()">
+             <i class="fa-solid fa-globe"></i> Fetch from API
+           </button>
+           <button class="btn-add" (click)="onAddDestination()">
+             <i class="fa-solid fa-plus"></i> Add Destination
+           </button>
+         </div>
+       </div>
+   
+       <div class="search-container">
+         <i class="fa-solid fa-magnifying-glass"></i>
+         <input type="text" placeholder="Search destinations...">
+       </div>
+     </div>
+   
+     <div class="table-card">
+       <div *ngIf="isLoading" style="padding: 40px; text-align: center; color: #718096;">
+         <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+       </div>
+   
+       <table class="dest-table" *ngIf="!isLoading">
+         <thead>
+           <tr>
+             <th>COUNTRY</th>
+             <th>CAPITAL</th>
+             <th>REGION</th>
+             <th>POPULATION</th>
+             <th>CURRENCY</th>
+             <th>ACTIONS</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr *ngFor="let dest of destinations">
+             <td>
+               <span class="flag-icon" *ngIf="dest.flag">{{ dest.flag }}</span>
+               {{ dest.country }}
+             </td>
+             <td>{{ dest.capital }}</td>
+             <td>
+               <span class="region-badge" [ngClass]="dest.region.toLowerCase().split(' ').join('-')">
+                 {{ dest.region }}
+               </span>
+             </td>
+             <td>{{ dest.population }}</td>
+             <td>{{ dest.currency }}</td>
+             <td class="actions">
+               <button class="btn-icon edit" (click)="onEdit(dest.id)"><i class="fa-solid fa-pen"></i></button>
+               <button class="btn-icon delete" (click)="onDelete(dest.id)">
+                 <i class="fa-solid fa-trash"></i>
+               </button>
+             </td>
+           </tr>
+   
+           <tr *ngIf="destinations.length === 0">
+             <td colspan="6" style="text-align: center; padding: 40px; color: #a0aec0;">
+               No destinations available.
+             </td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+   </div>

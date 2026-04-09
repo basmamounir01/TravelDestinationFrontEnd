@@ -1,0 +1,58 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+        <div class="brand-text">
+          <span class="title">Travel Planner</span>
+          <span class="subtitle">Admin Panel</span>
+        </div>
+      </div>
+
+      <nav class="management-section">
+        <p class="section-label">MANAGEMENT</p>
+        <div class="menu-items">
+          <a class="menu-item" routerLink="/admin/dashboard" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+            <span class="arrow">›</span>
+          </a>
+
+
+          <a class="menu-item" routerLink="/admin/destinations" routerLinkActive="active">
+            <i class="fa-solid fa-map-location-dot"></i> Destinations
+          </a>
+
+          <a class="menu-item" routerLink="/admin/add-destination" routerLinkActive="active">
+            <i class="fa-solid fa-plus-circle"></i> Add Destination
+          </a>
+          <a class="menu-item" routerLink="/admin/bulk-upload" routerLinkActive="active">
+            <i class="fa-solid fa-file-import"></i> Bulk Upload
+          </a>
+          <a class="menu-item">
+            <i class="fa-solid fa-users"></i> Users Management
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="admin-profile">
+        <div class="avatar">A</div>
+        <div class="profile-info">
+          <p class="name">Admin User</p>
+          <p class="email">admin@travel.com</p>
+        </div>
+      </div>
+      <button class="sign-out-btn" (click)="onSignOut()">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,53 @@
+<div class="dashboard-wrapper">
+     <aside class="sidebar">
+       <div class="brand">
+         <div class="logo-icon">
+           <i class="fas fa-globe"></i>
+         </div>
+         <div class="brand-text">
+           <span class="title">Travel Planner</span>
+           <span class="subtitle">Explorer</span>
+         </div>
+       </div>
+   
+       <nav class="side-nav">
+         <a routerLink="explore" routerLinkActive="active" class="nav-link">
+           <i class="fas fa-compass"></i> Explore
+         </a>
+         <a routerLink="wishlist" routerLinkActive="active" class="nav-link">
+           <i class="far fa-heart"></i> My Wishlist
+         </a>
+       </nav>
+   
+       <div class="profile-section">
+         <div class="user-card">
+           <div class="avatar">J</div>
+           <div class="user-meta">
+             <span class="username">John Traveler</span>
+             <span class="user-email">user@travel.com</span>
+           </div>
+         </div>
+         <button class="sign-out-btn" (click)="onSignOut()">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+       </div>
+     </aside>
+   
+     <main class="content-area">
+       <header class="top-header">
+          <div class="header-actions">
+               <div class="wishlist-counter">
+                 <i class="far fa-heart"></i>
+                 <span class="badge" *ngIf="wishlistService.wishlistCount() > 0">
+                   {{ wishlistService.wishlistCount() }}
+                 </span>
+               </div>
+               <i class="far fa-bell"></i>
+             </div>
+       </header>
+       
+       <div class="router-container">
+         <router-outlet></router-outlet>
+       </div>
+     </main>
+   </div>

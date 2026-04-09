@@ -1,0 +1,71 @@
+<div class="login-wrapper">
+     <div class="login-hero-section">
+       <div class="background-image"></div>
+       <div class="hero-content">
+         <div class="brand">
+           <span class="icon-brand"></span>
+           <span>Travel Planner</span>
+         </div>
+         <div class="main-hero-text">
+           <span class="sub-text">Explore the world, one destination at a time</span>
+           <h1>Discover Your Next<br>Dream Destination</h1>
+           <p>Browse hundreds of curated travel destinations, save your favorites, and plan your perfect trip with ease.</p>
+         </div>
+         <div class="hero-stats">
+           <span class="stat-badge"><span class="icon-location"></span> 120+ Destinations</span>
+           <span class="stat-badge"><span class="icon-globe"></span> 7 Regions</span>
+           <span class="stat-badge"><span class="icon-map"></span> Trip Planning</span>
+         </div>
+       </div>
+     </div>
+   
+     <div class="login-form-section">
+       <div class="login-card">
+         <div class="card-header">
+           <h1>Welcome back</h1>
+           <p>Sign in to your account to continue</p>
+         </div>
+   
+         <form #loginForm="ngForm" (ngSubmit)="onLogin()" novalidate>
+           <div class="form-group">
+             <label for="email">Email address</label>
+             <div class="input-container">
+               <span class="icon-input-email"></span>
+               <input type="email" id="email" name="email" placeholder="you@example.com" 
+                      [(ngModel)]="loginUser.email" required email #emailRef="ngModel">
+             </div>
+             <small *ngIf="emailRef.invalid && (emailRef.dirty || emailRef.touched)" style="color: #ff4d4d; font-size: 11px;">
+               <span *ngIf="emailRef.errors?.['required']">Email is required.</span>
+               <span *ngIf="emailRef.errors?.['email']">Please enter a valid email.</span>
+             </small>
+           </div>
+   
+           <div class="form-group">
+             <label for="password">Password</label>
+             <div class="input-container">
+               <span class="icon-input-lock"></span>
+               <input type="password" id="password" name="password" placeholder="••••••••" 
+                      [(ngModel)]="loginUser.password" required minlength="6" #passRef="ngModel">
+             </div>
+             <small *ngIf="passRef.invalid && (passRef.dirty || passRef.touched)" style="color: #ff4d4d; font-size: 11px;">
+                Password is required (min 6 characters).
+             </small>
+           </div>
+   
+           <div class="form-actions-secondary">
+             <div class="remember-me">
+               <input type="checkbox" id="rememberMe" name="rememberMe">
+               <label for="rememberMe">Remember me</label>
+             </div>
+             <a href="#" class="forgot-password">Forgot password?</a>
+           </div>
+   
+           <button type="submit" class="btn-sign-in" [disabled]="!loginForm.valid">Sign In</button>
+   
+           <p class="switch-page-text">
+             Don't have an account? <a routerLink="/register">Create one here</a>
+           </p>
+         </form>
+       </div>
+     </div>
+   </div>

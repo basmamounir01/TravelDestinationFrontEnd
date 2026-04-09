@@ -1,0 +1,122 @@
+.explore-header h1 {
+     font-size: 2rem;
+     color: #1a1a1a;
+     margin-bottom: 5px;
+   }
+   
+   .subtitle {
+     color: #666;
+     font-size: 0.95rem;
+   }
+   
+   .remove-btn-overlay {
+     position: absolute;
+     top: 12px;
+     right: 12px;
+     background: rgba(255, 255, 255, 0.9);
+     border: none;
+     width: 32px;
+     height: 32px;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+     color: #ff4d4d;
+     transition: all 0.3s ease;
+     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+   }
+   
+   .remove-btn-overlay:hover {
+     background: #ff4d4d;
+     color: white;
+     transform: rotate(90deg);
+   }
+   
+   .card-footer {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-top: 20px;
+     padding-top: 15px;
+     border-top: 1px solid #f0f0f0;
+   }
+   
+   .visit-btn.saved {
+     background-color: #f6fff9;
+     color: #27ae60;
+     border: 1px solid #27ae60;
+     padding: 8px 16px;
+     border-radius: 8px;
+     font-weight: 500;
+     cursor: default;
+   }
+   
+   .remove-text-btn {
+     background: none;
+     border: none;
+     color: #999;
+     font-size: 0.85rem;
+     text-decoration: underline;
+     cursor: pointer;
+   }
+   
+   .remove-text-btn:hover {
+     color: #ff4d4d;
+   }
+   
+   .empty-state {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 80px 20px;
+     background: #fafafa;
+     border-radius: 20px;
+     margin: 40px auto;
+     max-width: 600px;
+   }
+   
+   .empty-icon-wrapper {
+     width: 100px;
+     height: 100px;
+     background: #fff;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     margin-bottom: 24px;
+     box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+   }
+   
+   .empty-state i {
+     font-size: 40px;
+     color: #ff4d4d;
+   }
+   
+   .empty-state h2 {
+     color: #333;
+     margin-bottom: 10px;
+   }
+   
+   .empty-state p {
+     color: #888;
+     margin-bottom: 25px;
+     text-align: center;
+   }
+   
+   .btn-primary {
+     background: #ff4d4d;
+     color: white;
+     border: none;
+     padding: 12px 24px;
+     border-radius: 10px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: transform 0.2s;
+   }
+   
+   .btn-primary:hover {
+     transform: translateY(-2px);
+     background: #e64545;
+   }

@@ -1,0 +1,79 @@
+<div class="admin-container">
+     <div class="header-section">
+       <button class="back-btn" routerLink="/admin/dashboard">
+         <i class="fa-solid fa-arrow-left"></i>
+       </button>
+       <div class="header-text">
+         <h1>Bulk Upload</h1>
+         <p>Fetch destinations from the Travel API and import them</p>
+       </div>
+     </div>
+   
+     <div class="upload-card">
+       <div class="api-integration-header">
+         <div class="api-info">
+           <div class="api-icon"><i class="fa-solid fa-globe"></i></div>
+           <div class="api-details">
+             <h3>Travel API Integration</h3>
+             <p>Fetch destination data from our database. Preview before importing.</p>
+           </div>
+         </div>
+         <button class="btn-fetch" (click)="onFetch()" [disabled]="isLoading">
+           <i class="fa-solid fa-rotate" [class.fa-spin]="isLoading"></i> 
+           {{ isLoading ? 'Fetching...' : 'Fetch from API' }}
+         </button>
+       </div>
+   
+       <div class="selection-controls" *ngIf="allFetchedDestinations.length > 0">
+         <span class="results-count">
+           {{ allFetchedDestinations.length }} total — {{ selectedCount }} selected
+         </span>
+         <div class="action-links">
+           <button class="link-btn" (click)="selectAll()">Select all</button>
+           <span class="dot">·</span>
+           <button class="link-btn" (click)="deselectAll()">Deselect all</button>
+         </div>
+       </div>
+   
+       <div class="fetched-list">
+         <div *ngIf="isLoading" class="loading-state">
+           <p>Processing data...</p>
+         </div>
+   
+         <div *ngFor="let dest of destinations" 
+              class="destination-item" 
+              [class.selected]="dest.selected">
+           <div class="checkbox-wrapper">
+             <input type="checkbox" [(ngModel)]="dest.selected">
+           </div>
+           <div class="country-code">
+             <img *ngIf="dest.image" [src]="dest.image" width="20" style="margin-right: 8px;">
+             {{ dest.code }}
+           </div>
+           <div class="item-info">
+             <h4>{{ dest.name }}</h4>
+             <span>{{ dest.city }} · {{ dest.region }}</span>
+           </div>
+           <div class="item-meta">
+             <small>Pop: {{ dest.population | number }}</small>
+           </div>
+         </div>
+       </div>
+   
+       <div class="pagination-controls" *ngIf="allFetchedDestinations.length > pageSize">
+         <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+           <i class="fa-solid fa-chevron-left"></i> Previous
+         </button>
+         <span class="page-number">Page {{ currentPage }} of {{ totalPages }}</span>
+         <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+           Next <i class="fa-solid fa-chevron-right"></i>
+         </button>
+       </div>
+   
+       <div class="footer-actions" *ngIf="allFetchedDestinations.length > 0">
+         <button class="btn-import" [disabled]="selectedCount === 0" (click)="onImport()">
+           <i class="fa-solid fa-plus"></i> Import {{ selectedCount }} Destinations
+         </button>
+       </div>
+     </div>
+   </div>
